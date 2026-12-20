@@ -291,11 +291,12 @@ if __name__ == "__main__":
     if activities or fetched_any_cal:
         activities.sort(key=lambda x: x["date"], reverse=True)
 
-        # 同じリポジトリ・同じタイトルの重複を最新1件にまとめる
+        # 同じリポジトリ・同じタイトル・同じアクション（Commented同士など）だけ最新1件にまとめる
         seen = set()
         deduped = []
         for act in activities:
-            key = (act["repo"], act["title"])
+            act_type = act.get("action") or act.get("type") or ""
+            key = (act["repo"], act["title"], act_type)
             if key in seen:
                 continue
             seen.add(key)
