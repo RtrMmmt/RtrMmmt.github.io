@@ -194,52 +194,84 @@ def fetch_gitlab_data(username: str) -> bool:
     return cal_ok
 
 
-def generate_heatmap_svg(counts: dict, output_path: str) -> int:
+def generate_heatmap_svg(daily_counts, output_path):
     today = datetime.now(timezone.utc).date()
-    start = today - timedelta(days=364)
-    start -= timedelta(days=(start.weekday() + 1) % 7)
+    # 日曜始まりで過去53週分を計算
+    days_since_sunday = (today.weekday() + 1) % 7
+    start_date = today - timedelta(days=days_since_sunday + 52 * 7)
 
-    cell, gap = 11, 3
+    cell = 11
+    gap = 3
     step = cell + gap
+    top_pad = 18  # 月ラベル用の余白
+
+    cols = 53
+    rows = 7
+    width = cols * step - gap
+    height = top_pad + rows * step - gap
+
     colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
 
-    def get_color(n: int) -> str:
-        if n == 0:
+    def get_color(count):
+        if count == 0:
             return colors[0]
-        if n <= 2:
+        if count <= 2:
             return colors[1]
-        if n <= 5:
+        if count <= 5:
             return colors[2]
-        if n <= 9:
+        if count <= 9:
             return colors[3]
         return colors[4]
 
     rects = []
+    labels = []
     total = 0
-    cur = start
-    col = 0
-    while cur <= today:
-        row = (cur.weekday() + 1) % 7
-        c = counts.get(cur.isoformat(), 0)
-        total += c
-        x, y = col * step, row * step
-        rects.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{get_color(c)}">'
-            f'<title>{cur.isoformat()}: {c} contributions</title></rect>'
-        )
-        if row == 6:
-            col += 1
-        cur += timedelta(days=1)
+    last_month = None
+    last_label_col = -3  # ラベルの重なり防止
 
-    width = (col + 1) * step - gap
-    height = 7 * step - gap
+    for col in range(cols):
+        week_start = start_date + timedelta(days=col * 7)
+        x = col * step
+
+        # 月が変わった列に月ラベルを配置
+        if week_start.month != last_month:
+            if col - last_label_col >= 2:
+                month_name = week_start.strftime("%b")
+                labels.append(
+                    f'<text x="{x}" y="11" fill="#8b949e" '
+                    f'font-family="ui-monospace, SFMono-Regular, Menlo, monospace" '
+                    f'font-size="10">{month_name}</text>'
+                )
+                last_label_col = col
+            last_month = week_start.month
+
+        for row in range(rows):
+            d = week_start + timedelta(days=row)
+            if d > today:
+                continue
+            ds = d.isoformat()
+            c = daily_counts.get(ds, 0)
+            total += c
+            y = top_pad + row * step
+            color = get_color(c)
+            rects.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" '
+                f'rx="2" ry="2" fill="{color}"><title>{ds}: {c}</title></rect>'
+            )
+
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">\n'
+        + "\n".join(labels)
+        + "\n"
         + "\n".join(rects)
-        + "\n</svg>"
+        + "\n</svg>\n"
     )
+
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(svg)
+
     return total
 
 
