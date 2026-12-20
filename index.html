@@ -151,12 +151,15 @@
 
     /* Heatmap */
     .heatmap-wrap {
+      display: flex;
+      flex-direction: row-reverse;
       overflow-x: auto;
       padding-bottom: 4px;
     }
 
     .heatmap-wrap img {
       display: block;
+      flex-shrink: 0;
       min-width: 680px;
       width: 100%;
       height: auto;
