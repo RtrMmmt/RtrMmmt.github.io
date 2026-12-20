@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:02:54Z",
+  "updated_at": "2026-12-20T16:03:37Z",
   "total_contributions": 53,
   "activities": [
     {
@@ -9,14 +9,6 @@
       "repo": "kleidi/kleidiai",
       "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/1010#note_372368",
       "date": "2026-12-18T13:50:17.390Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "MR opened",
-      "title": "fix: Zero pad tail rows in the qsi8d32pscalef32 LHS packer",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/1010",
-      "date": "2026-12-18T13:36:44.337Z"
     },
     {
       "source": "GitHub",
@@ -37,30 +29,6 @@
     {
       "source": "GitLab",
       "action": "Commented",
-      "title": "feat: Add new GEMM and LHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/902#note_369393",
-      "date": "2026-12-07T07:04:38.073Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMM and LHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/902#note_369392",
-      "date": "2026-12-07T07:04:37.939Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMM and LHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/902#note_367460",
-      "date": "2026-11-27T10:37:10.591Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
       "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
       "repo": "kleidi/kleidiai",
       "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_366242",
@@ -68,59 +36,11 @@
     },
     {
       "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
+      "action": "Issue opened",
+      "title": "Implement SVE QAU4C32K256 GEMM and GEMV kernels",
       "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_365431",
-      "date": "2026-11-20T02:29:26.367Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_363424",
-      "date": "2026-11-13T09:41:31.157Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_363423",
-      "date": "2026-11-13T09:41:30.938Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_362091",
-      "date": "2026-11-10T12:13:13.147Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_362090",
-      "date": "2026-11-10T12:13:12.868Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_362089",
-      "date": "2026-11-10T12:13:12.639Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Commented",
-      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_351959",
-      "date": "2026-11-02T11:41:36.730Z"
+      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/issues/44",
+      "date": "2026-10-14T09:46:15.938Z"
     }
   ]
 }
