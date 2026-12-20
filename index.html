@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryotaro Mammoto — Low-Level Software Engineer</title>
-  <meta name="description" content="Ryotaro Mammoto — Low-level software engineer working on assembly optimization, SIMD kernels, and high-performance computing." />
+  <meta name="description" content="Ryotaro Mammoto (萬本 遼太郎) — Low-level software engineer at Fujitsu working on assembly optimization, SIMD kernels, HPC, and math libraries such as KleidiAI and OpenBLAS." />
   <meta name="google-site-verification" content="i-POw1kZolorb3ToA34KqxKzpmECAnPMjA0rcSPNM-I" />
   <style>
     :root {
@@ -42,11 +42,22 @@
     /* Header */
     header { margin-bottom: 48px; }
 
-    .name {
+      .name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
       font-size: 1.75rem;
       font-weight: 600;
       letter-spacing: -0.025em;
       margin-bottom: 8px;
+    }
+
+    .name-ja {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--dim);
+      letter-spacing: 0.04em;
     }
 
     .bio {
@@ -291,13 +302,15 @@
 <body>
   <main class="container">
     <header>
-      <h1 class="name">Ryotaro Mammoto</h1>
+      <h1 class="name">
+        Ryotaro Mammoto <span class="name-ja">萬本 遼太郎</span>
+      </h1>
       <p class="bio">
-        Low-level software engineer working on assembly optimization, SIMD kernels, and high-performance computing.
+        Low-level software engineer at Fujitsu working on assembly optimization, SIMD kernels, and high-performance computing. Developing math libraries such as KleidiAI and OpenBLAS.
       </p>
       <div class="tags">
-        <span class="tag">C / Assembly</span>
-        <span class="tag">ARM SIMD / SVE</span>
+        <span class="tag">C/C++, Assembly</span>
+        <span class="tag">ARM SVE/SME</span>
         <span class="tag">HPC</span>
         <span class="tag">OSS</span>
       </div>
