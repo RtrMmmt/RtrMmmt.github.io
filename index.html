@@ -402,6 +402,15 @@
   </main>
 
   <script>
+    function getDotColor(action) {
+      const a = (action || '').toLowerCase();
+      if (a.includes('merged')) return '#a371f7';                // 紫: Merged
+      if (a.includes('mr') || a.includes('pr')) return '#3fb950'; // 緑: MR / PR opened
+      if (a.includes('issue')) return '#58a6ff';                 // 青: Issue opened
+      if (a.includes('comment')) return '#8b949e';               // グレー: Commented
+      return '#8b949e';
+    }
+
     fetch('data/activity.json')
       .then(res => res.json())
       .then(data => {
@@ -456,7 +465,8 @@
           badge.className = 'act-badge';
 
           const dot = document.createElement('span');
-          dot.className = `dot ${item.source === 'GitLab' ? 'dot-gl' : 'dot-gh'}`;
+          dot.className = 'dot';
+          dot.style.background = getDotColor(item.action);
 
           badge.append(dot, document.createTextNode(item.action));
           a.append(date, main, badge);
