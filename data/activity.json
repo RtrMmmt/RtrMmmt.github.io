@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T16:03:37Z",
+  "updated_at": "2026-12-20T16:10:01Z",
   "total_contributions": 53,
   "activities": [
     {
@@ -9,6 +9,14 @@
       "repo": "kleidi/kleidiai",
       "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/1010#note_372368",
       "date": "2026-12-18T13:50:17.390Z"
+    },
+    {
+      "source": "GitLab",
+      "action": "MR opened",
+      "title": "fix: Zero pad tail rows in the qsi8d32pscalef32 LHS packer",
+      "repo": "kleidi/kleidiai",
+      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/1010",
+      "date": "2026-12-18T13:36:44.337Z"
     },
     {
       "source": "GitHub",
@@ -33,6 +41,22 @@
       "repo": "kleidi/kleidiai",
       "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894#note_366242",
       "date": "2026-11-24T06:58:09.521Z"
+    },
+    {
+      "source": "GitLab",
+      "action": "MR opened",
+      "title": "feat: Add new GEMM and LHS packing kernel for SVE QAU4C32K256",
+      "repo": "kleidi/kleidiai",
+      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/902",
+      "date": "2026-10-28T07:45:30.154Z"
+    },
+    {
+      "source": "GitLab",
+      "action": "MR opened",
+      "title": "feat: Add new GEMV and RHS packing kernel for SVE QAU4C32K256",
+      "repo": "kleidi/kleidiai",
+      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894",
+      "date": "2026-10-23T09:57:18.491Z"
     },
     {
       "source": "GitLab",
