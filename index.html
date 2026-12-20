@@ -14,8 +14,8 @@
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(255, 255, 255, 0.18);
       --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --dim: #71717a;
+      --muted: #a5aeb8;
+      --dim: #8b949e;
       --accent: #39d353;
       --gh: #58a6ff;
       --gl: #fc6d26;
@@ -296,6 +296,14 @@
       }
       .act-badge { justify-self: start; }
     }
+    
+    #activity-list {
+      min-height: 400px;
+    }
+
+    #total-contribs {
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -367,7 +375,13 @@
       </div>
       <div class="panel">
         <div class="heatmap-wrap">
-          <img src="assets/heatmap.svg" alt="Combined GitHub and GitLab contribution heatmap" />
+          <img
+            src="assets/heatmap.svg"
+            width="739"
+            height="113"
+            fetchpriority="high"
+            alt="Combined GitHub and GitLab contribution heatmap"
+          />
         </div>
         <div class="heatmap-footer">
           <div class="legend" aria-hidden="true">
