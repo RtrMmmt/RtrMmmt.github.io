@@ -61,7 +61,7 @@ def fetch_github_events(username: str):
     headers = {"Authorization": f"Bearer {GH_TOKEN}"} if GH_TOKEN else {}
     try:
         res = requests.get(
-            f"https://api.github.com/users/{username}/events/public?per_page=30",
+            f"https://api.github.com/users/{username}/events/public?per_page=100",
             headers=headers,
             timeout=15,
         )
@@ -144,7 +144,7 @@ def fetch_gitlab_data(username: str) -> bool:
 
     try:
         ev_res = requests.get(
-            f"{GITLAB_BASE_URL}/api/v4/users/{username}/events?per_page=30",
+            f"{GITLAB_BASE_URL}/api/v4/users/{username}/events?per_page=100",
             timeout=15,
         )
         ev_res.raise_for_status()
@@ -258,10 +258,21 @@ if __name__ == "__main__":
 
     if activities or fetched_any_cal:
         activities.sort(key=lambda x: x["date"], reverse=True)
+
+        # 同じリポジトリ・同じタイトルの重複を最新1件にまとめる
+        seen = set()
+        deduped = []
+        for act in activities:
+            key = (act["repo"], act["title"])
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(act)
+
         payload = {
             "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "total_contributions": total_contribs,
-            "activities": activities[:15],
+            "activities": deduped[:10],  # 10件にするとさらにすっきりします
         }
         with open("data/activity.json", "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
