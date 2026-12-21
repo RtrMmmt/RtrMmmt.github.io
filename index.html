@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryotaro Mammoto — Low-Level Software Engineer</title>
   <meta name="description" content="Ryotaro Mammoto (萬本 遼太郎) — Low-level software engineer at Fujitsu, focused on squeezing performance out of modern CPUs through assembly, SIMD, and architecture-specific optimizations. Working across LLM inference (KleidiAI, llama.cpp, vLLM) and HPC (OpenBLAS, HPL)." />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />  
   <meta name="google-site-verification" content="i-POw1kZolorb3ToA34KqxKzpmECAnPMjA0rcSPNM-I" />
   <style>
     :root {
@@ -324,6 +326,50 @@
     #total-contribs {
       white-space: nowrap;
     }
+
+    .easter-egg {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .easter-egg summary {
+      cursor: pointer;
+      list-style: none;
+      width: fit-content;
+      transition: color 0.15s ease;
+    }
+
+    .easter-egg summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .easter-egg summary:hover,
+    .easter-egg summary:focus-visible {
+      color: var(--muted);
+    }
+
+    .easter-egg-body {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .easter-egg-body img {
+      display: block;
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .easter-egg-body span {
+      line-height: 1.6;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -441,6 +487,20 @@
       <p class="disclaimer">
         The views expressed here are my own and do not necessarily reflect those of my employer.
       </p>
+      <details class="easter-egg">
+        <summary>// favicon: who's this cat?</summary>
+        <div class="easter-egg-body">
+          <img
+            src="assets/maron.png"
+            width="120"
+            height="120"
+            loading="lazy"
+            decoding="async"
+            alt="Maron, my cat"
+          />
+          <span>This is Maron, my feline companion.</span>
+        </div>
+      </details>
     </footer>
   </main>
 
