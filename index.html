@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryotaro Mammoto — Low-Level Software Engineer</title>
-  <meta name="description" content="Ryotaro Mammoto (萬本 遼太郎) — Low-level software engineer at Fujitsu working on assembly optimization, SIMD kernels, HPC, and math libraries such as KleidiAI and OpenBLAS." />
+  <meta name="description" content="Ryotaro Mammoto (萬本 遼太郎) — Low-level software engineer at Fujitsu, focused on squeezing performance out of modern CPUs through assembly, SIMD, and architecture-specific optimizations. Working across LLM inference (KleidiAI, llama.cpp, vLLM) and HPC (OpenBLAS, HPL)." />
   <meta name="google-site-verification" content="i-POw1kZolorb3ToA34KqxKzpmECAnPMjA0rcSPNM-I" />
   <style>
     :root {
@@ -278,14 +278,29 @@
     }
 
     footer {
-      margin-top: 56px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .footer-row {
+      width: 100%;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px 16px;
+    }
+
+    .footer-row span {
+      white-space: nowrap;
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: var(--dim);
+      line-height: 1.5;
     }
 
     @media (max-width: 600px) {
@@ -313,7 +328,7 @@
         Ryotaro Mammoto <span class="name-ja">萬本 遼太郎</span>
       </h1>
       <p class="bio">
-        Low-level software engineer at Fujitsu working on assembly optimization, SIMD kernels, and high-performance computing. Developing math libraries such as KleidiAI and OpenBLAS.
+        Low-level software engineer at Fujitsu, focused on squeezing performance out of modern CPUs through assembly, SIMD, and architecture-specific optimizations. Working across LLM inference (KleidiAI, llama.cpp, vLLM) and HPC (OpenBLAS, HPL).
       </p>
       <div class="tags">
         <span class="tag">C/C++</span>
@@ -446,7 +461,20 @@
           totalEl.textContent = `${data.total_contributions.toLocaleString()} contributions / last year`;
         }
         if (data.updated_at) {
-          updatedEl.textContent = `Updated: ${data.updated_at.replace('T', ' ').replace('Z', ' UTC')}`;
+          const d = new Date(data.updated_at);
+          if (!Number.isNaN(d.getTime())) {
+            const jst = new Intl.DateTimeFormat('sv-SE', {
+              timeZone: 'Asia/Tokyo',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false,
+            }).format(d);
+            updatedEl.textContent = `Updated: ${jst} JST`;
+          }
         }
 
         const items = data.activities || [];
