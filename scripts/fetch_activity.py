@@ -1,7 +1,9 @@
 import json
 import os
+import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 import requests
 
 GITHUB_USERS = ["RtrMmmt", "r-mammoto"]
@@ -78,9 +80,14 @@ def fetch_github_events(username: str):
 
         if etype == "PullRequestEvent":
             pr = payload.get("pull_request", {})
+            raw_action = payload.get("action", "")
+            if raw_action == "closed":
+                action = "Merged" if pr.get("merged") else "Closed"
+            else:
+                action = f"PR {raw_action}".strip()
             activities.append({
                 "source": "GitHub",
-                "action": f"PR {payload.get('action', '')}".strip(),
+                "action": action,
                 "title": pr.get("title") or f"PR #{pr.get('number', '')}",
                 "repo": repo,
                 "url": pr.get("html_url") or f"https://github.com/{repo}",
@@ -88,9 +95,11 @@ def fetch_github_events(username: str):
             })
         elif etype == "IssuesEvent":
             issue = payload.get("issue", {})
+            raw_action = payload.get("action", "")
+            action = "Closed" if raw_action == "closed" else f"Issue {raw_action}".strip()
             activities.append({
                 "source": "GitHub",
-                "action": f"Issue {payload.get('action', '')}".strip(),
+                "action": action,
                 "title": issue.get("title") or f"Issue #{issue.get('number', '')}",
                 "repo": repo,
                 "url": issue.get("html_url") or f"https://github.com/{repo}",
@@ -160,10 +169,15 @@ def fetch_gitlab_data(username: str) -> bool:
 
             if target_type == "MergeRequest" and iid:
                 url = f"{web_url}/-/merge_requests/{iid}"
-                action = f"MR {action_raw}".strip()
+                if action_raw == "accepted":
+                    action = "Merged"
+                elif action_raw == "closed":
+                    action = "Closed"
+                else:
+                    action = f"MR {action_raw}".strip()
             elif target_type == "Issue" and iid:
                 url = f"{web_url}/-/issues/{iid}"
-                action = f"Issue {action_raw}".strip()
+                action = "Closed" if action_raw == "closed" else f"Issue {action_raw}".strip()
             elif target_type in ("Note", "DiffNote"):
                 note = e.get("note", {})
                 ntype = note.get("noteable_type")
@@ -193,6 +207,68 @@ def fetch_gitlab_data(username: str) -> bool:
 
     return cal_ok
 
+def fetch_closed_and_merged(items: list) -> list:
+    gh_headers = {"Authorization": f"Bearer {GH_TOKEN}"} if GH_TOKEN else {}
+    gh_re = re.compile(r"^https://github\.com/([^/]+/[^/]+)/(pull|issues)/(\d+)")
+    gl_re = re.compile(rf"^{re.escape(GITLAB_BASE_URL)}/(.+?)/-/(merge_requests|issues)/(\d+)")
+
+    checked_urls = set()
+    extra = []
+
+    for act in items:
+        if "opened" not in (act.get("action") or "").lower():
+            continue
+
+        url = act.get("url") or ""
+        if not url or url in checked_urls:
+            continue
+        checked_urls.add(url)
+
+        # GitHub PR / Issue
+        m = gh_re.match(url)
+        if m:
+            repo, kind, num = m.groups()
+            endpoint = "pulls" if kind == "pull" else "issues"
+            try:
+                res = requests.get(
+                    f"https://api.github.com/repos/{repo}/{endpoint}/{num}",
+                    headers=gh_headers,
+                    timeout=15,
+                )
+                res.raise_for_status()
+                data = res.json()
+            except Exception as exc:
+                print(f"[WARN] GitHub status check failed ({url}): {exc}")
+                continue
+
+            if kind == "pull" and data.get("merged_at"):
+                extra.append({**act, "date": data["merged_at"], "action": "Merged"})
+            elif data.get("state") == "closed" and data.get("closed_at"):
+                extra.append({**act, "date": data["closed_at"], "action": "Closed"})
+            continue
+
+        # GitLab MR / Issue
+        m = gl_re.match(url)
+        if m:
+            repo_path, kind, iid = m.groups()
+            encoded_repo = quote(repo_path, safe="")
+            try:
+                res = requests.get(
+                    f"{GITLAB_BASE_URL}/api/v4/projects/{encoded_repo}/{kind}/{iid}",
+                    timeout=15,
+                )
+                res.raise_for_status()
+                data = res.json()
+            except Exception as exc:
+                print(f"[WARN] GitLab status check failed ({url}): {exc}")
+                continue
+
+            if kind == "merge_requests" and data.get("state") == "merged" and data.get("merged_at"):
+                extra.append({**act, "date": data["merged_at"], "action": "Merged"})
+            elif data.get("state") == "closed" and data.get("closed_at"):
+                extra.append({**act, "date": data["closed_at"], "action": "Closed"})
+
+    return extra
 
 def generate_heatmap_svg(daily_counts, output_path):
     today = datetime.now(timezone.utc).date()
@@ -289,6 +365,7 @@ if __name__ == "__main__":
         total_contribs = generate_heatmap_svg(daily_counts, "assets/heatmap.svg")
 
     if activities or fetched_any_cal:
+        activities.extend(fetch_closed_and_merged(activities))
         activities.sort(key=lambda x: x["date"], reverse=True)
 
         # 同じリポジトリ・同じタイトル・同じアクション（Commented同士など）だけ最新1件にまとめる
