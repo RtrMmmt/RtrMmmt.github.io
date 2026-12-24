@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-24T05:50:13Z",
+  "updated_at": "2026-12-24T13:40:01Z",
   "total_contributions": 74,
   "activities": [
+    {
+      "source": "GitHub",
+      "action": "Commented",
+      "title": "lapack-test regression after #5573: new Cholesky failures on Graviton3 and A64FX",
+      "repo": "OpenMathLib/OpenBLAS",
+      "url": "https://github.com/OpenMathLib/OpenBLAS/issues/6344#issuecomment-8026674276",
+      "date": "2026-12-24T08:32:19Z"
+    },
     {
       "source": "GitLab",
       "action": "Commented",
@@ -73,14 +81,6 @@
       "repo": "kleidi/kleidiai",
       "url": "https://gitlab.arm.com/kleidi/kleidiai/-/merge_requests/894",
       "date": "2026-10-23T09:57:18.491Z"
-    },
-    {
-      "source": "GitLab",
-      "action": "Issue opened",
-      "title": "Implement SVE QAU4C32K256 GEMM and GEMV kernels",
-      "repo": "kleidi/kleidiai",
-      "url": "https://gitlab.arm.com/kleidi/kleidiai/-/issues/44",
-      "date": "2026-10-14T09:46:15.938Z"
     }
   ]
 }
